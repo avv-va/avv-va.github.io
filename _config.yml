@@ -1,6 +1,11 @@
 # Set theme
 remote_theme: daviddarnes/alembic@main
 
+# Suppress deprecated SCSS division syntax warnings from alembic theme
+sass:
+  silence_deprecations:
+    - slash-div
+
 # File excludes
 exclude:
 - README.md
@@ -36,16 +41,13 @@ paginate_path: blog/page:num
 navigation_header:
 - title: Home
   url: /
-- title: About
-  url: /about/
-- title: 
-- title: Blog
+# - title: About
+#   url: /about/
+- title: Research
   url: /blog/
 
 # Footer nav
-# navigation_footer:
-# - title: Back to top
-#   url: "#top"
+navigation_footer: []
 
 # Collections
 # collections:
