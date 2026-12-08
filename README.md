@@ -54,9 +54,10 @@ src/
    ```yaml
    ---
    title: "Paper title"
-   date: 2026-05-01            # decides the year group and the order
+   date: 2026-05-01            # decides the order (newest first)
    authors: "First Author, Ava Abderezaei, ..."
    venue: "ICRA 2026"
+   status: "Under review"      # optional: small label next to the title; delete once accepted
    links:                      # shown under the entry; add or delete any
      - label: "Paper"
        url: "https://arxiv.org/abs/..."

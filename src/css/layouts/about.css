@@ -21,6 +21,14 @@
   margin: 0.05em 0.1em 0 0;
 }
 
+/* Persian spelling of the name, a little larger than the text around it */
+.name-fa {
+  font-family: 'Gulzar', var(--font-body);
+  font-size: 1.6em;
+  /* Nastaliq letters are tall; don't let them push the line apart */
+  line-height: 0;
+}
+
 .about-page__body a {
   text-decoration: underline;
   text-decoration-color: var(--color-rule-light);

@@ -11,16 +11,11 @@ layout: layouts/base.njk
     {% set articles = collections.publications %}
     {% if articles.length > 0 %}
     <div class="archive-list">
-      {% set currentYear = "" %}
+      {# One list, newest first (order comes from each paper's `date:`) #}
       {% for article in articles %}
-        {% set articleYear = article.date | dateYear | string %}
-        {% if articleYear != currentYear %}
-          {% set currentYear = articleYear %}
-          <h2 class="archive-list__year">{{ currentYear }}</h2>
-        {% endif %}
         <article class="archive-list__item">
           <div class="archive-list__content">
-            <h3 class="archive-list__title">{{ article.data.title }}</h3>
+            <h3 class="archive-list__title">{{ article.data.title }}{% if article.data.status %} <span class="archive-list__status">{{ article.data.status }}</span>{% endif %}</h3>
             {% if article.data.venue %}
             <span class="archive-list__category">{{ article.data.venue }}</span>
             {% endif %}
