@@ -1,0 +1,55 @@
+/* About page: Newsprint page styles with a portrait column on the right */
+
+.about-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 340px);
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.about-page__body {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.about-page__body > p:first-of-type::first-letter {
+  font-family: var(--font-headline);
+  font-size: 3.5em;
+  font-variation-settings: "opsz" 72, "wght" 700;
+  float: left;
+  line-height: 0.8;
+  margin: 0.05em 0.1em 0 0;
+}
+
+.about-page__body a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-light);
+  text-underline-offset: 0.15em;
+}
+
+.about-page__portrait {
+  margin: 0;
+  max-width: 260px;
+  justify-self: end;
+}
+
+.about-page__portrait img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+}
+
+/* Phones: photo above the text, centred */
+@media (max-width: 700px) {
+  .about-page__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .about-page__portrait {
+    order: -1;
+    max-width: 220px;
+    justify-self: center;
+    margin: 0 auto;
+  }
+}

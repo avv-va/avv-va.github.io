@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+---
+{# Paper website page, based on Newsprint's article layout (© 2025 Brennan Brown, AGPL-3.0) #}
+<article class="article-page">
+  <header class="article-page__header">
+    <h1 class="article-page__title">{{ title }}</h1>
+    {% if venue %}
+    <span class="article-page__category">{{ venue }}</span>
+    {% endif %}
+    <div class="article-page__meta">
+      {% if authors %}<span class="article-page__author">{{ authors | markAuthor(site.author) | safe }}</span>{% endif %}
+    </div>
+    {% if links %}
+    <ul class="article-page__links">
+      {% for link in links %}
+      {% if link.url != page.url %}
+      <li><a class="button-link" href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endif %}
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="article-page__body">
+    {{ content | safe }}
+  </div>
+
+  <footer class="article-page__footer">
+    <div class="article-page__rule"></div>
+    <p><a href="/publications/">&larr; All publications</a></p>
+  </footer>
+</article>

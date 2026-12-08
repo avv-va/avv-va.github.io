@@ -1,0 +1,187 @@
+/* Adapted from Newsprint — © 2025 Brennan Brown — https://github.com/brennanbrown/newsprint
+   Licensed under the GNU Affero General Public License v3.0 (see /LICENSE).
+   Article-page rules only (used by the paper website page), plus link buttons and video embeds. */
+
+/* Article page */
+.article-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.article-page__header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--space-xl);
+}
+
+.article-page__category {
+  font-family: var(--font-meta);
+  font-size: var(--size-small);
+  font-weight: 600;
+  color: var(--color-accent);
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+}
+
+.article-page__title {
+  font-family: var(--font-headline);
+  font-size: var(--size-h1);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 72, "wght" 700;
+  line-height: 1.1;
+  margin-bottom: var(--space-sm);
+}
+
+.article-page__subtitle {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: var(--size-h3);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 36, "wght" 500;
+  color: var(--color-ink-light);
+  margin-bottom: var(--space-md);
+  line-height: 1.3;
+}
+
+.article-page__meta {
+  font-family: var(--font-meta);
+  font-size: var(--size-small);
+  color: var(--color-ink-light);
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.article-page__author {
+  font-weight: 400;
+}
+
+.article-page__readtime {
+  font-style: italic;
+}
+
+/* Hero image */
+.article-page__hero {
+  max-width: 800px;
+  margin: 0 auto var(--space-xl);
+}
+
+.article-page__hero-image {
+  width: 100%;
+  filter: sepia(10%) grayscale(30%) contrast(1.05);
+}
+
+.article-page__hero-caption {
+  font-family: var(--font-meta);
+  font-size: var(--size-caption);
+  font-style: italic;
+  color: var(--color-ink-faint);
+  text-align: center;
+  margin-top: var(--space-xs);
+}
+
+/* Article footer */
+.article-page__footer {
+  max-width: 700px;
+  margin: var(--space-2xl) auto 0;
+  font-family: var(--font-meta);
+  font-size: var(--size-small);
+}
+
+.article-page__footer a:hover {
+  color: var(--color-accent);
+}
+
+.article-page__rule {
+  border-top: 1px solid var(--color-rule-light);
+  margin-bottom: var(--space-md);
+}
+
+/* Article body */
+.article-page__body {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.article-page__body h2 {
+  font-size: var(--size-h3);
+  text-align: left;
+  margin: var(--space-xl) 0 var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.article-page__body a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-light);
+  text-underline-offset: 0.15em;
+}
+
+/* Paper / Code / Data links */
+.article-page__links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.button-link {
+  display: inline-block;
+  font-family: var(--font-meta);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  /* Same look as the link boxes on the Publications list (archive.css) */
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid var(--color-rule-light);
+  border-radius: 999px;
+  color: var(--color-accent);
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.button-link:hover,
+.button-link:focus-visible {
+  color: var(--color-paper);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Video embeds: side by side on wide screens, stacked on phones */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  text-align: left;
+}
+
+.video-grid figure {
+  margin: 0;
+}
+
+.video-grid iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .article-page {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .article-page__header {
+    margin-bottom: var(--space-lg);
+  }
+
+  .article-page__body {
+    text-align: left;
+  }
+}

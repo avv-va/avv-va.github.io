@@ -1,0 +1,16 @@
+{# Adapted from Newsprint (© 2025 Brennan Brown, AGPL-3.0) #}
+<header class="masthead">
+  <div class="masthead__title-wrap">
+    <a href="/" class="masthead__title">{{ site.title }}</a>
+  </div>
+  <nav class="masthead__nav" aria-label="Main navigation">
+    <ul class="masthead__nav-list">
+      {% for item in navigation %}
+      {% set isActive = (page.url == item.url) or (navSection == item.url) %}
+      <li class="masthead__nav-item">
+        <a href="{{ item.url }}" class="masthead__nav-link{% if isActive %} masthead__nav-link--active{% endif %}"{% if isActive %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

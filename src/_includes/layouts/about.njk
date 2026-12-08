@@ -1,0 +1,19 @@
+---
+layout: layouts/base.njk
+---
+{# Based on Newsprint's page layout (© 2025 Brennan Brown, AGPL-3.0), with a portrait column added #}
+<div class="archive-page about-page">
+  <h1 class="visually-hidden">{{ title }}</h1>
+
+  <div class="about-page__grid">
+    <div class="archive-page__body about-page__body">
+      {{ content | safe }}
+    </div>
+    {% if portrait %}
+    <figure class="about-page__portrait">
+      <img src="{{ portrait }}" alt="" width="570" height="1000">
+      {% if portraitCaption %}<figcaption>{{ portraitCaption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </div>
+</div>

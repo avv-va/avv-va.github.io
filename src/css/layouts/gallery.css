@@ -1,0 +1,126 @@
+/* Gallery feed adapted from The Interesting Times (newspaper.css, common.css)
+   https://github.com/ohduran/the-interesting-times
+
+   Copyright (C) 2019 Alvaro Duran, https://www.alvaroduran.com
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE. */
+
+.gallery-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.gallery-intro {
+  font-family: var(--font-headline);
+  font-style: italic;
+  font-size: var(--size-h3);
+  color: var(--color-ink-light);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* Masonry columns */
+.masonry {
+  column-count: 4;
+  column-gap: 0;
+  font-size: 0.9em;
+}
+
+/* Set by the script in gallery.njk: entries dealt into columns left-to-right */
+.masonry--js {
+  display: flex;
+  align-items: flex-start;
+  column-count: auto;
+}
+
+.masonry__col {
+  flex: 1;
+  min-width: 0;
+}
+
+.masonry .item {
+  break-inside: avoid;
+  padding: 0 1em;
+  margin-bottom: var(--space-lg);
+  border-left: 1px solid var(--color-ink);
+}
+
+.gallery-entry p {
+  text-align: justify;
+  hyphens: auto;
+  margin: 0.25em 0 0.5em;
+  line-height: 1.45;
+}
+
+.gallery-entry blockquote {
+  font-family: var(--font-meta);
+  font-size: 0.95em;
+  font-style: normal;
+  text-align: left;
+  padding: 0.75em 0;
+  margin: 0.75em 0;
+  border-top: 1px solid var(--color-rule-light);
+  border-bottom: 1px solid var(--color-rule-light);
+}
+
+.gallery-entry__date {
+  display: block;
+  font-family: var(--font-meta);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-light);
+  margin-bottom: 0.35em;
+}
+
+/* Black and white by default, fading into colour on hover or keyboard focus */
+img.bw {
+  width: 100%;
+  margin-bottom: 0.75em;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.6s ease;
+}
+
+.gallery-entry:hover img.bw {
+  filter: grayscale(0) contrast(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.bw {
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .masonry { column-count: 3; }
+}
+
+@media (max-width: 768px) {
+  .masonry { column-count: 2; }
+}
+
+@media (max-width: 480px) {
+  .gallery-page {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .masonry { column-count: 1; }
+}

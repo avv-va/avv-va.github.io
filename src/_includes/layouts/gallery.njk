@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+---
+{# Feed layout based on The Interesting Times (© 2019 Alvaro Duran, MIT) #}
+<div class="gallery-page">
+  <h1 class="visually-hidden">{{ title }}</h1>
+
+  {{ content | safe }}
+
+  <section class="masonry">
+    {% for item in collections.gallery %}
+    <div class="item">
+      <article class="gallery-entry">
+        {% if item.data.image %}
+        <img class="bw" src="{{ item.data.image }}" alt="" loading="lazy">
+        {% endif %}
+        {% if item.data.summary %}
+        <blockquote>{{ item.data.summary }}</blockquote>
+        {% endif %}
+        <time class="gallery-entry__date" datetime="{{ item.date | dateISO }}">{{ item.date | dateShort }}</time>
+        <div class="gallery-entry__text">{{ item.content | safe }}</div>
+      </article>
+    </div>
+    {% endfor %}
+  </section>
+</div>
+
+<script>
+  // CSS columns fill top-to-bottom, which scatters the date order across the page.
+  // Deal the entries into columns left-to-right instead, so newest-first reads
+  // across each row while keeping the staggered heights. Without JS the CSS
+  // columns still work as a fallback.
+  (function() {
+    const masonry = document.querySelector('.masonry');
+    if (!masonry) return;
+    const items = Array.from(masonry.querySelectorAll(':scope > .item'));
+    let current = 0;
+
+    function layout() {
+      masonry.classList.remove('masonry--js');
+      const count = parseInt(getComputedStyle(masonry).columnCount, 10) || 1;
+      if (count === current) { masonry.classList.add('masonry--js'); return; }
+      current = count;
+      const cols = Array.from({ length: count }, () => {
+        const col = document.createElement('div');
+        col.className = 'masonry__col';
+        return col;
+      });
+      items.forEach((item, i) => cols[i % count].appendChild(item));
+      masonry.replaceChildren(...cols);
+      masonry.classList.add('masonry--js');
+    }
+
+    layout();
+    let timer;
+    window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(layout, 150); });
+  })();
+</script>

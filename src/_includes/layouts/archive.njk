@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+---
+{# Based on Newsprint's archive layout (© 2025 Brennan Brown, AGPL-3.0) #}
+<div class="archive-page">
+  <h1 class="visually-hidden">{{ title }}</h1>
+
+  <div class="archive-page__body">
+    {{ content | safe }}
+
+    {% set articles = collections.publications %}
+    {% if articles.length > 0 %}
+    <div class="archive-list">
+      {% set currentYear = "" %}
+      {% for article in articles %}
+        {% set articleYear = article.date | dateYear | string %}
+        {% if articleYear != currentYear %}
+          {% set currentYear = articleYear %}
+          <h2 class="archive-list__year">{{ currentYear }}</h2>
+        {% endif %}
+        <article class="archive-list__item">
+          <div class="archive-list__content">
+            <h3 class="archive-list__title">{{ article.data.title }}</h3>
+            {% if article.data.venue %}
+            <span class="archive-list__category">{{ article.data.venue }}</span>
+            {% endif %}
+            {% if article.data.authors %}
+            <p class="archive-list__excerpt">{{ article.data.authors | markAuthor(site.author) | safe }}</p>
+            {% endif %}
+            {% if article.data.links %}
+            <ul class="archive-list__links">
+              {% for link in article.data.links %}
+              <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>No publications yet.</p>
+    {% endif %}
+  </div>
+</div>
